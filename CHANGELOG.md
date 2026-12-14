@@ -8,6 +8,7 @@
 
 - Recommend `final` for Actions and Query Objects instead of requiring it, allowing framework requirements, justified inheritance and project testing conventions. Keep `final readonly` as the Service default without removing `readonly` for mocking, and prefer real objects, framework fakes, container substitution or existing interfaces over new interfaces that only bypass `final`.
 - Start the STDIO MCP integration test through the standalone host and move interrupted measurement cleanup into a separate method, preserving the original error and failed-write handling.
+- Run the real SDK checks against Laravel AI 0.11.3 and MCP 1.2.1 and 1.4.0, including Boost on the AI 0.11 profile. Keep the historical compatibility fixtures. Package constraints and dependencies are unchanged.
 
 ## v0.14.1 - 2026-10-27
 

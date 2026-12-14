@@ -27,7 +27,7 @@ final class DistributionContractTest extends TestCase
         $this->assertArrayNotHasKey('permissions', $jobs['lint']);
         $this->assertArrayNotHasKey('permissions', $jobs['tests']);
         $this->assertArrayNotHasKey('permissions', $jobs['worktree-mcp']);
-        $this->assertSame(['0.8.2', '1.1.1'], $jobs['worktree-mcp']['strategy']['matrix']['mcp']);
+        $this->assertSame(['1.2.1', '1.4.0'], $jobs['worktree-mcp']['strategy']['matrix']['mcp']);
         $this->assertArrayNotHasKey('permissions', $jobs['eval-harness']);
         $this->assertArrayNotHasKey('permissions', $jobs['coverage']);
         $this->assertContains('composer audit --locked --no-interaction', $lintCommands);
@@ -36,10 +36,7 @@ final class DistributionContractTest extends TestCase
         $this->assertContains('python3 tests/Evals/tool-selection/test_runner.py', $evalCommands);
         $this->assertContains('bash tests/Evals/tool-selection/pest.sh harness', $evalCommands);
         $this->assertStringNotContainsString('--run', implode("\n", $evalCommands));
-        $this->assertSame(
-            ['0.8.0', '^0.8', '0.9.0', '^0.9', '0.10.0', '^0.10', '0.11.0', '^0.11'],
-            $jobs['laravel-ai-contract']['strategy']['matrix']['ai'],
-        );
+        $this->assertSame(['0.11.3'], $jobs['laravel-ai-contract']['strategy']['matrix']['ai']);
         $this->assertSame(
             'composer show laravel/ai --no-interaction --format=json',
             $jobs['laravel-ai-contract']['steps'][3]['run'],
@@ -64,7 +61,13 @@ final class DistributionContractTest extends TestCase
         $this->assertStringContainsString('architecture-kit-upgrade-laravel-ai-0-9-to-0-10/SKILL.md', $boostSmoke);
         $this->assertStringContainsString('architecture-kit-upgrade-laravel-ai-0-10-to-0-11/SKILL.md', $boostSmoke);
         $this->assertStringContainsString('ai-sdk-development/SKILL.md', $boostSmoke);
-        $this->assertStringContainsString('laravel/ai:^0.10', $boostSmoke);
+        $this->assertStringContainsString('laravel/ai:^0.11.3', $boostSmoke);
+        $this->assertStringContainsString('architecture-kit:upgrade-plan laravel/ai --to=0.11 --agent', $boostSmoke);
+        $this->assertStringContainsString('str_starts_with($payload["state"]["installed"] ?? "", "0.11.")', $boostSmoke);
+        $this->assertStringContainsString('Profile: `laravel-ai@0.11`', $boostSmoke);
+        $this->assertStringNotContainsString('laravel/ai:^0.10', $boostSmoke);
+        $this->assertStringNotContainsString('--to=0.10', $boostSmoke);
+        $this->assertStringNotContainsString('laravel-ai@0.10', $boostSmoke);
         $this->assertStringContainsString('laravel/fortify:^1.0', $boostSmoke);
         $this->assertIsString($workbenchSmoke);
         $this->assertStringContainsString('architecture-kit:doctor --agent', $workbenchSmoke);

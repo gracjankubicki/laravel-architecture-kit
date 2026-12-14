@@ -88,7 +88,7 @@ final class RealLaravelAiContractTest extends TestCase
             $this->fail('The dedicated laravel-ai-contract job must install laravel/ai.');
         }
 
-        $this->markTestSkipped('The real Laravel AI contract runs in the dedicated 0.8 through 0.11 CI matrix.');
+        $this->markTestSkipped('The real Laravel AI contract runs in the dedicated Laravel AI 0.11.3 CI contract job.');
     }
 
     private function assertSourceContains(string $path, string $needle): void

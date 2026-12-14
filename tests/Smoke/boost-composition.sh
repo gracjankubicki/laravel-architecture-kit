@@ -17,7 +17,7 @@ composer create-project laravel/laravel:^12.0 "${APP_PATH}" --no-install --no-sc
 cd "${APP_PATH}"
 
 composer config repositories.architecture-kit "{\"type\":\"path\",\"url\":\"${PACKAGE_ROOT}\",\"options\":{\"symlink\":false}}"
-composer require gracjankubicki/laravel-architecture-kit:@dev laravel/ai:^0.10 laravel/fortify:^1.0 --no-update --no-interaction
+composer require gracjankubicki/laravel-architecture-kit:@dev laravel/ai:^0.11.3 laravel/fortify:^1.0 --no-update --no-interaction
 composer require laravel/boost --dev --no-update --no-interaction
 composer update --prefer-dist --no-interaction --no-progress
 cp .env.example .env
@@ -38,13 +38,13 @@ file_put_contents("config/architectures.php", $config);
 '
 
 php artisan architecture-kit:sync --no-interaction
-upgrade_plan="$(php artisan architecture-kit:upgrade-plan laravel/ai --to=0.10 --agent)"
+upgrade_plan="$(php artisan architecture-kit:upgrade-plan laravel/ai --to=0.11 --agent)"
 printf '%s' "${upgrade_plan}" | php -r '
 $payload = json_decode(stream_get_contents(STDIN), true, flags: JSON_THROW_ON_ERROR);
 if (($payload["cmd"] ?? null) !== "upgrade-plan"
     || ($payload["ok"] ?? null) !== true
     || ($payload["status"] ?? null) !== "complete"
-    || ! str_starts_with($payload["state"]["installed"] ?? "", "0.10.")) {
+    || ! str_starts_with($payload["state"]["installed"] ?? "", "0.11.")) {
     throw new RuntimeException("Packed consumer upgrade planner did not confirm the installed target line.");
 }
 '
@@ -93,5 +93,8 @@ test -f .agents/skills/architecture-kit-upgrade-laravel-ai-0-9-to-0-10/SKILL.md
 test -f .agents/skills/architecture-kit-upgrade-laravel-ai-0-10-to-0-11/SKILL.md
 test "$(find .agents/skills -maxdepth 1 -name 'ai-sdk-development' | wc -l | tr -d ' ')" -eq 1
 test -f .agents/skills/ai-sdk-development/SKILL.md
-! grep -Eq 'structuredOutput\(\)' .ai/skills/architecture-kit-laravel-ai/SKILL.md
-grep -Fq 'Profile: `laravel-ai@0.10`' .ai/skills/architecture-kit-laravel-ai/SKILL.md
+if grep -Eq 'structuredOutput\(\)' .ai/skills/architecture-kit-laravel-ai/SKILL.md; then
+    printf 'Unexpected structuredOutput() in the laravel-ai@0.11 skill\n' >&2
+    exit 1
+fi
+grep -Fq 'Profile: `laravel-ai@0.11`' .ai/skills/architecture-kit-laravel-ai/SKILL.md

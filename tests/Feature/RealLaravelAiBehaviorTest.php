@@ -139,7 +139,7 @@ final class RealLaravelAiBehaviorTest extends TestCase
             $this->fail('The dedicated laravel-ai-contract job must install laravel/ai before behavior tests run.');
         }
 
-        $this->markTestSkipped('Real Laravel AI behavior runs in the dedicated 0.8 through 0.11 CI matrix.');
+        $this->markTestSkipped('Real Laravel AI behavior runs in the dedicated Laravel AI 0.11.3 CI contract job.');
     }
 
     private function installedVersion(): string
