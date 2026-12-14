@@ -7,7 +7,8 @@ Default placement:
 - Keep Action folders type-pure. Do not place Data Objects, Result objects, Enums, Exceptions, Resources, or Value Objects under `app/Actions/**`.
 
 Rules:
-- Use `final class`.
+- Prefer `final class` unless framework requirements, justified inheritance or project testing conventions require otherwise.
+- Before relaxing `final` for testing, consider the real object, framework fakes, container substitution or an existing interface. Do not introduce an interface solely to bypass `final` when an existing testing mechanism is sufficient.
 - Do not add an `Action` suffix. The namespace already explains the role.
 - Expose one public entry method: `handle(...)`.
 - Use the constructor only for dependencies.

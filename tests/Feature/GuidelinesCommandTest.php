@@ -23,7 +23,7 @@ class GuidelinesCommandTest extends TestCase
         $this->assertSame('guidelines', $payload['cmd']);
         $this->assertSame('actions', $payload['arch'][2]['slug']);
         $this->assertTrue($payload['arch'][2]['enabled']);
-        $this->assertStringContainsString('Actions are final application use cases', $payload['arch'][2]['sum']);
+        $this->assertStringContainsString('Actions are application use cases with one public `handle()` method; prefer final', $payload['arch'][2]['sum']);
         $this->assertFalse($payload['arch'][11]['enabled']);
         $this->assertSame(['guidelines {slug} --agent'], $payload['next']);
 

@@ -10,7 +10,7 @@ Use this skill when implementing search, list, dashboard, report, or other named
 ## Workflow
 
 1. Decide whether the read behavior is more than a simple model lookup.
-2. Create a `final` query class under `app/Queries` or the local project equivalent.
+2. Create a `final` query class under `app/Queries` or the local project equivalent unless a `final` exception in Rules applies.
 3. Use one public `handle(...)` method.
 4. Accept typed filters, not HTTP request classes.
 5. Compose Custom Eloquent Builder methods when available.
@@ -19,6 +19,8 @@ Use this skill when implementing search, list, dashboard, report, or other named
 ## Rules
 
 - Query Objects do not mutate data.
+- Prefer `final class` unless framework requirements, justified inheritance or project testing conventions require otherwise.
+- Before relaxing `final` for testing, consider the real object, framework fakes, container substitution or an existing interface. Do not introduce an interface solely to bypass `final` when an existing testing mechanism is sufficient.
 - Query Objects do not authorize HTTP requests.
 - Query Objects can own eager loading and pagination for their read use case.
 - Query Objects are the right place for repeated private controller read helpers and non-trivial filtered reads.

@@ -36,6 +36,8 @@ A Service may represent:
 - Do not create broad model-named Services that collect unrelated CRUD, workflow, export, import, and integration methods.
 - Service class names should use the `Service` suffix.
 - Services should be `final readonly` classes by default.
+- Omit `final` only when framework requirements, justified inheritance or project testing conventions require otherwise. Keep `readonly`; do not remove it solely to allow mocking.
+- Before relaxing `final` for testing, consider the real object, framework fakes, container substitution or an existing interface. Do not introduce an interface solely to bypass `final` when an existing testing mechanism is sufficient.
 - Receive collaborators through constructor injection.
 - Avoid mutable Service state.
 - Do not create static utility Services.

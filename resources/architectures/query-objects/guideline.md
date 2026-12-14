@@ -7,7 +7,8 @@ Default placement:
 - Keep Query folders type-pure. Do not place Data Objects, Result objects, Builders, Resources, Actions, or Enums under `app/Queries/**`.
 
 Rules:
-- Use `final class`.
+- Prefer `final class` unless framework requirements, justified inheritance or project testing conventions require otherwise.
+- Before relaxing `final` for testing, consider the real object, framework fakes, container substitution or an existing interface. Do not introduce an interface solely to bypass `final` when an existing testing mechanism is sufficient.
 - Do not add a `Query` suffix. The namespace explains the role.
 - Expose one public entry method: `handle(...)`.
 - Do not mutate data.

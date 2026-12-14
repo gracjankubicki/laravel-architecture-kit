@@ -2,6 +2,13 @@
 
 ## Unreleased
 
+## v0.14.2 - 2026-12-14
+
+### Fixed
+
+- Recommend `final` for Actions and Query Objects instead of requiring it, allowing framework requirements, justified inheritance and project testing conventions. Keep `final readonly` as the Service default without removing `readonly` for mocking, and prefer real objects, framework fakes, container substitution or existing interfaces over new interfaces that only bypass `final`.
+- Start the STDIO MCP integration test through the standalone host and move interrupted measurement cleanup into a separate method, preserving the original error and failed-write handling.
+
 ## v0.14.1 - 2026-10-27
 
 ### Fixed

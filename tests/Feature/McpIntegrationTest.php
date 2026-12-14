@@ -310,7 +310,7 @@ PHP);
             ->assertOk()
             ->assertStructuredContent(fn ($json) => $json
                 ->where('architectures.0.value', 'actions')
-                ->where('architectures.0.sum', fn (string $summary): bool => str_contains($summary, 'Actions are final application use cases'))
+                ->where('architectures.0.sum', fn (string $summary): bool => str_contains($summary, 'Actions are application use cases with one public `handle()` method; prefer final'))
                 ->where('guideline', fn (string $guideline): bool => str_contains($guideline, '### Actions'))
                 ->where('guideline', fn (string $guideline): bool => str_contains($guideline, 'Good example:'))
             );
@@ -575,10 +575,7 @@ ini_set('display_errors', 'stderr');
 
 require __ROOT__ . '/vendor/autoload.php';
 
-$app = new Illuminate\Foundation\Application(getcwd());
-$app->instance('config', new Illuminate\Config\Repository(['app' => ['debug' => false]]));
-$app->instance('events', new Illuminate\Events\Dispatcher($app));
-Illuminate\Container\Container::setInstance($app);
+GracjanKubicki\ArchitectureKit\Standalone\Host::create(getcwd());
 
 $transportClass = new ReflectionClass(Laravel\Mcp\Server\Transport\StdioTransport::class);
 $transport = $transportClass->getConstructor()->getNumberOfRequiredParameters() > 0

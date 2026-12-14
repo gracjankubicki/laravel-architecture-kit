@@ -387,6 +387,32 @@ class ArchitectureResourcesTest extends TestCase
         $this->assertStringNotContainsString('0.9', $summary);
     }
 
+    public function test_final_class_policy_allows_justified_exceptions_in_full_guidance_and_skills(): void
+    {
+        $resources = $this->resources();
+        $enabled = [Architecture::Actions, Architecture::QueryObjects, Architecture::Services];
+        $skills = $resources->skills($enabled);
+
+        foreach ($enabled as $architecture) {
+            foreach ([$resources->architectureGuideline($architecture, $enabled), $skills[$architecture->value]->contents] as $text) {
+                $this->assertStringContainsString('framework requirements, justified inheritance or project testing conventions', $text);
+                $this->assertStringContainsString('consider the real object, framework fakes, container substitution or an existing interface', $text);
+                $this->assertStringContainsString('Do not introduce an interface solely to bypass `final`', $text);
+                $this->assertStringNotContainsString('- Use `final class`.', $text);
+                if ($architecture === Architecture::Services) {
+                    $this->assertMatchesRegularExpression('/`final readonly( class)?`( classes)? by default/', $text);
+                    $this->assertStringContainsString('Keep `readonly`', $text);
+                } else {
+                    $this->assertStringContainsString('- Prefer `final class` unless framework requirements', $text);
+                }
+            }
+        }
+
+        $summary = $resources->summaryFor(Architecture::Actions, $enabled);
+        $this->assertStringContainsString('prefer final', $summary);
+        $this->assertStringNotContainsString('Actions are final application use cases', $summary);
+    }
+
     public function test_sdk_and_saloon_policy_is_consistent_across_generated_resource_variants(): void
     {
         $resources = $this->resources();

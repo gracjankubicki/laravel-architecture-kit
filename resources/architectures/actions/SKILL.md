@@ -10,7 +10,7 @@ Use this skill when implementing or refactoring write/application use cases.
 ## Workflow
 
 1. Name the business operation with an imperative class name.
-2. Create a `final` class under the project's Action namespace.
+2. Create a `final` class under the project's Action namespace unless a `final` exception in Rules applies.
 3. Add one public `handle(...)` method.
 4. Accept a Data Object or explicit typed arguments.
 5. Keep request and response concerns in the adapter.
@@ -20,6 +20,8 @@ Use this skill when implementing or refactoring write/application use cases.
 ## Rules
 
 - Do not add an `Action` suffix.
+- Prefer `final class` unless framework requirements, justified inheritance or project testing conventions require otherwise.
+- Before relaxing `final` for testing, consider the real object, framework fakes, container substitution or an existing interface. Do not introduce an interface solely to bypass `final` when an existing testing mechanism is sufficient.
 - Do not create repositories merely to hide Eloquent.
 - Do not split one use case into artificial micro-Actions.
 - Orchestrator Actions are allowed only when the class names a larger workflow.

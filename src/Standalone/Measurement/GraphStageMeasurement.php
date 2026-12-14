@@ -80,14 +80,19 @@ final class GraphStageMeasurement
 
             return $value;
         } catch (Throwable $error) {
-            if ($this->failure === null && isset($this->active[$id])) {
-                try {
-                    $this->end($id, 'interrupted');
-                } catch (Throwable) {
-                    // close() explicitly reports any unrecorded boundaries.
-                }
-            }
+            $this->endInterrupted($id);
             throw $error;
+        }
+    }
+
+    private function endInterrupted(int $id): void
+    {
+        if ($this->failure === null && isset($this->active[$id])) {
+            try {
+                $this->end($id, 'interrupted');
+            } catch (Throwable) {
+                // close() explicitly reports any unrecorded boundaries.
+            }
         }
     }
 

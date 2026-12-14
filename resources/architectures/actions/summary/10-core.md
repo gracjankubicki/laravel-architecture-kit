@@ -1,1 +1,1 @@
-Actions are final application use cases with one public `handle()` method; keep transactions and orchestration here, not in controllers.
+Actions are application use cases with one public `handle()` method; prefer final; keep transactions/orchestration here, not in controllers.

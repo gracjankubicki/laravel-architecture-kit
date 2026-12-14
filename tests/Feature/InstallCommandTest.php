@@ -51,7 +51,7 @@ class InstallCommandTest extends TestCase
         $this->assertStringContainsString('Before coding call `enabled-architectures`', $guideline);
         $this->assertStringContainsString('without MCP read this file or run `php artisan architecture-kit:guidelines --agent`', $guideline);
         $this->assertStringContainsString('| Pattern | Folder | Hard rules |', $guideline);
-        $this->assertStringContainsString('| Actions | `app/Actions` | Actions are final application use cases', $guideline);
+        $this->assertStringContainsString('| Actions | `app/Actions` | Actions are application use cases with one public `handle()` method; prefer final', $guideline);
         $this->assertStringContainsString('| Laravel Best Practices | — | Prefer Laravel-native features', $guideline);
         $this->assertGreaterThan(
             strpos($guideline, '| API Resources |'),
